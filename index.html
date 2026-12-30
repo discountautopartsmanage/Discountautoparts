@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Discount Auto Parts - Lahore | Wholesale Motorcycle Spare Parts</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #f5f5f5;
+    color: #1f2937;
+    overflow-x: hidden;
+  }
+
+  /* URDU RTL TYPOGRAPHY */
+  .urdu {
+    direction: rtl;
+    font-size: clamp(16px, 3vw, 22px);
+    line-height: 2;
+    color: #333;
+  }
+
+  .description-highlight {
+    direction: rtl;
+    font-size: clamp(16px, 3vw, 21px);
+    color: #c62828;
+    font-weight: 800;
+    margin: 8px 0;
+    line-height: 2;
+  }
+
+  /* SMOOTH RIGHT-TO-LEFT MARQUEE SLIDERS */
+  .marquee-viewport {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    padding: 4px 2px 8px;
+    animation: rtlMarquee 36s linear infinite;
+  }
+
+  .marquee-track.speed-slow {
+    animation-duration: 44s;
+  }
+
+  .marquee-track.speed-fast {
+    animation-duration: 30s;
+  }
+
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport:active .marquee-track,
+  .marquee-viewport:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes rtlMarquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* SLIDE-UP REVEAL ANIMATION FOR PRODUCTS & SOCIAL FEED */
+  .slide-up-card {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide-up-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* HIDE HORIZONTAL SCROLLBAR ON NAV / FILTER PILLS */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* LINE CLAMP UTILITIES */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ADMIN-ONLY CONTROLS: hidden until the server-verified session is active */
+  [data-admin-only] { display: none !important; }
+  body.admin-unlocked [data-admin-only] { display: block !important; }
+  #seller-product-toolbar { display: none; }
+  body.admin-unlocked #seller-product-toolbar { display: block !important; }
+  .product-offer-tag { position:absolute; top:8px; right:8px; z-index:2; }
+
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- ==================== TOP HEADER ==================== -->
+<header class="bg-white pt-5 pb-3 px-4">
+  <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+    <div onclick="navigateTo('home')" class="flex items-center gap-3 sm:gap-5 cursor-pointer">
+      <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-gray-100 border-2 border-gray-200 shrink-0 flex items-center justify-center shadow-xs">
+        <img
+          src="logo.jpg"
+          alt="Discount Auto Parts Logo"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="hidden w-full h-full bg-gradient-to-br from-[#dc2626] to-[#991b1b] text-white flex-col items-center justify-center text-center p-1">
+          <svg class="w-7 h-7 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l3 7.5M5.5 17.5L9 10h5l2 4.5M9 10L7.5 7H5"/>
+          </svg>
+          <span class="text-[9px] sm:text-[11px] font-black tracking-tighter leading-none mt-0.5">DAP</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="text-xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">
+          Discount Auto Parts
+        </h1>
+        <p class="text-xs sm:text-base text-gray-500 font-semibold mt-0.5 sm:mt-1">
+          All Products On Wholesale Prices
+        </p>
+      </div>
+    </div>
+
+    <!-- ADMIN / SITE MENU BUTTON -->
+    <button
+      type="button"
+      onclick="openMenuDrawer()"
+      aria-label="Open menu"
+      class="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800 transition cursor-pointer shrink-0"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <!-- HEADER FLOATING/STICKY CART BUTTON -->
+    <button
+      onclick="openCartDrawer()"
+      aria-label="Open Cart"
+      class="relative flex items-center gap-2 bg-[#c62828] hover:bg-[#a61b1b] active:scale-95 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl font-extrabold shadow-md transition cursor-pointer shrink-0"
+    >
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <span class="hidden sm:inline text-sm">Cart</span>
+      <span id="cart-count-badge" class="bg-white text-[#c62828] text-xs font-black px-2 py-0.5 rounded-full">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== URDU BANNER DESCRIPTION ==================== -->
+<section class="bg-white px-4 pb-4">
+  <div class="max-w-4xl mx-auto p-4 sm:p-5 bg-[#fff5f6] border-2 border-[#efd5d8] rounded-3xl text-center">
+    <p class="urdu">
+      تمام موٹر سائیکلوں کے معیاری سپیئر پارٹس مناسب ترین ہول سیل ریٹس پر دستیاب ہیں۔
+    </p>
+    <p class="description-highlight">
+      ✨ اپنی پرانی بائیک کو دیں ایک نئی پہچان!
+    </p>
+    <p class="urdu">
+      اپنی بائیک کے پارٹس تبدیل کروائیں اور اسے دیں ایک شاندار نیو لک۔
+    </p>
+  </div>
+</section>
+
+<!-- ==================== MAIN NAVIGATION TABS (UNDER URDU DESCRIPTION) ==================== -->
+<nav class="sticky top-0 z-30 bg-white border-y-2 border-gray-200 shadow-xs">
+  <div class="max-w-4xl mx-auto px-2 sm:px-4 py-2">
+    <div class="flex items-center justify-between sm:justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar">
+      <button onclick="navigateTo('home')" data-nav="home" class="main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-[#dc2626] text-white shadow-xs cursor-pointer">
+        Home
+      </button>
+      <button onclick="navigateTo('products')" data-nav="products" class="main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer">
+        Products
+      </button>
+      <button onclick="navigateTo('packages')" data-nav="packages" class="main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer">
+        Packages
+      </button>
+      <button onclick="navigateTo('social')" data-nav="social" class="main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer">
+        Social
+      </button>
+      <button onclick="navigateTo('about')" data-nav="about" class="main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer">
+        About
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== SITE MENU DRAWER / ADMIN ENTRY ==================== -->
+<div id="site-menu-drawer" class="fixed inset-0 z-[70] hidden" aria-hidden="true">
+  <button type="button" class="absolute inset-0 w-full h-full bg-black/55 backdrop-blur-[2px]" onclick="closeMenuDrawer()" aria-label="Close menu"></button>
+  <aside class="absolute right-0 top-0 bottom-0 w-[min(88vw,360px)] bg-white shadow-2xl flex flex-col" role="dialog" aria-modal="true" aria-label="Website menu">
+    <div class="flex items-center justify-between px-5 py-4 bg-gray-900 text-white">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-300">Discount Auto Parts</p>
+        <h2 class="text-lg font-black">Menu</h2>
+      </div>
+      <button type="button" onclick="closeMenuDrawer()" class="rounded-xl bg-white/15 hover:bg-white/25 px-3 py-2 text-sm font-bold">Close ×</button>
+    </div>
+    <div class="p-4 space-y-2 overflow-y-auto">
+      <button type="button" onclick="closeMenuDrawer(); navigateTo('home')" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 hover:bg-gray-100 font-bold text-gray-800">Home</button>
+      <button type="button" onclick="closeMenuDrawer(); navigateTo('products')" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 hover:bg-gray-100 font-bold text-gray-800">Products</button>
+      <button type="button" onclick="closeMenuDrawer(); navigateTo('packages')" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 hover:bg-gray-100 font-bold text-gray-800">Packages</button>
+      <button type="button" onclick="closeMenuDrawer(); navigateTo('social')" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 hover:bg-gray-100 font-bold text-gray-800">Social</button>
+      <button type="button" onclick="closeMenuDrawer(); navigateTo('about')" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 hover:bg-gray-100 font-bold text-gray-800">About</button>
+      <div class="border-t border-gray-200 my-3"></div>
+      <button id="admin-login-menu-btn" type="button" onclick="closeMenuDrawer(); openAdminModal()" class="w-full text-left px-4 py-3 rounded-xl bg-red-50 border border-red-100 text-[#b91c1c] font-extrabold">Admin Login</button>
+      <div id="seller-mode-menu" class="hidden space-y-2">
+        <div class="px-4 py-3 rounded-xl bg-green-50 border border-green-200 text-green-800 font-extrabold">Seller Mode (Active)</div>
+        <button type="button" onclick="logoutAdmin()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold">Logout</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ==================== MAIN PAGE VIEWS CONTAINER ==================== -->
+<main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-7">
+
+  <!-- ============================================================ -->
+  <!-- PAGE 1: HOME PAGE                                            -->
+  <!-- ============================================================ -->
+  <div id="view-home" class="page-view space-y-7">
+
+    <!-- SLIDE 1: POPULAR PRODUCTS (Right-to-Left) -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-6 bg-[#dc2626] rounded-full"></span>
+          <h2 class="text-base sm:text-xl font-black text-gray-900">Popular Products</h2>
+        </div>
+        <button onclick="navigateTo('products')" class="text-xs sm:text-sm font-extrabold text-[#c62828] hover:underline cursor-pointer">
+          View All &rarr;
+        </button>
+      </div>
+      <div class="marquee-viewport">
+        <div id="home-slide-popular" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TYRES (Right-to-Left) -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-6 bg-gray-900 rounded-full"></span>
+          <h2 class="text-base sm:text-xl font-black text-gray-900">Tyres</h2>
+        </div>
+        <button onclick="navigateTo('products', 'Tyres')" class="text-xs sm:text-sm font-extrabold text-gray-800 hover:underline cursor-pointer">
+          All Tyres &rarr;
+        </button>
+      </div>
+      <div class="marquee-viewport">
+        <div id="home-slide-tyres" class="marquee-track speed-slow"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: VIRAL PRODUCTS (Right-to-Left) -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-6 bg-amber-500 rounded-full"></span>
+          <h2 class="text-base sm:text-xl font-black text-gray-900">Viral Products</h2>
+        </div>
+        <button onclick="navigateTo('products')" class="text-xs sm:text-sm font-extrabold text-amber-700 hover:underline cursor-pointer">
+          Trending &rarr;
+        </button>
+      </div>
+      <div class="marquee-viewport">
+        <div id="home-slide-viral" class="marquee-track speed-fast"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LATEST PRODUCTS (Right-to-Left) -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-6 bg-[#16a34a] rounded-full"></span>
+          <h2 class="text-base sm:text-xl font-black text-gray-900">Latest Products</h2>
+        </div>
+        <button onclick="navigateTo('products')" class="text-xs sm:text-sm font-extrabold text-[#16a34a] hover:underline cursor-pointer">
+          New Arrivals &rarr;
+        </button>
+      </div>
+      <div class="marquee-viewport">
+        <div id="home-slide-latest" class="marquee-track speed-slow"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: POPULAR POSTS (YouTube, TikTok & Instagram Videos RTL) -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-6 bg-pink-600 rounded-full"></span>
+          <div>
+            <h2 class="text-base sm:text-xl font-black text-gray-900">Popular Posts</h2>
+            <p class="text-[11px] sm:text-xs text-gray-500">Trending reels &amp; videos from YouTube, TikTok &amp; Instagram</p>
+          </div>
+        </div>
+        <button onclick="navigateTo('social')" class="text-xs sm:text-sm font-extrabold text-pink-600 hover:underline cursor-pointer">
+          Social Feed &rarr;
+        </button>
+      </div>
+      <div class="marquee-viewport">
+        <div id="home-slide-social" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- HOME SECTION A: 16 PRODUCTS MIX (2-BY-2 GRID) -->
+    <section class="space-y-4 pt-2">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#c62828]">Wholesale Spare Parts</span>
+          <h2 class="text-lg sm:text-2xl font-black text-gray-900">Featured Products Mix</h2>
+        </div>
+        <span class="text-xs font-bold bg-gray-100 text-gray-700 px-3 py-1 rounded-full">16 Items</span>
+      </div>
+
+      <div id="home-products-16-grid" class="grid grid-cols-2 gap-3 sm:gap-5"></div>
+
+      <div class="text-center pt-1">
+        <button
+          onclick="navigateTo('products')"
+          class="w-full sm:w-auto bg-gray-900 hover:bg-black text-white font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-2xl shadow transition cursor-pointer"
+        >
+          View All Products &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- HOME SECTION B: 10 PACKAGES UNDERNEATH PRODUCTS (1-BY-1 STACKED) -->
+    <section class="space-y-5 pt-3">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#16a34a]">Complete Bike Deals</span>
+          <h2 class="text-lg sm:text-2xl font-black text-gray-900">Wholesale Modification Packages</h2>
+        </div>
+        <span class="text-xs font-bold bg-red-100 text-[#c62828] px-3 py-1 rounded-full">Top 10 Deals</span>
+      </div>
+
+      <div id="home-packages-10-list" class="flex flex-col gap-6"></div>
+
+      <div class="text-center pt-1">
+        <button
+          onclick="navigateTo('packages')"
+          class="w-full sm:w-auto bg-[#dc2626] hover:bg-red-700 text-white font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-2xl shadow transition cursor-pointer"
+        >
+          View All 13 Packages &rarr;
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 2: PRODUCTS PAGE (SUB-CATEGORIES + 2x2 GRID + SLIDE UP) -->
+  <!-- ============================================================ -->
+  <div id="view-products" class="page-view hidden space-y-5">
+    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-900">Motorcycle Spare Parts</h2>
+          <p class="text-xs sm:text-sm text-gray-500">Select a category below or tap any item for quantity &amp; cart</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            id="products-search-input"
+            oninput="filterProductsSearch(this.value)"
+            placeholder="Search CD70, CG125, Tyre..."
+            class="w-full pl-9 pr-3 py-2 text-sm bg-gray-100 border border-gray-200 rounded-xl focus:outline-none focus:border-[#dc2626] focus:bg-white"
+          >
+          <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SUB-CATEGORY TABS -->
+      <div id="products-category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+
+    <!-- SELLER PRODUCT MANAGER: visible only after verified Seller Mode login -->
+    <section id="seller-product-toolbar" data-admin-only class="bg-white rounded-2xl border border-red-200 p-4 shadow-2xs space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-red-700">Seller tools</p>
+          <h3 class="text-lg font-black text-gray-900">Product Manager</h3>
+          <p id="seller-products-status" class="text-xs text-gray-500">Connect to your product catalogue to manage items.</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="loadProductsFromAPI(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-extrabold">Refresh</button>
+          <button type="button" onclick="openProductManager()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#c62828] hover:bg-red-700 text-white text-sm font-extrabold">＋ Add Product</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC PRODUCTS GRID -->
+    <div id="products-page-grid" class="grid grid-cols-2 gap-3 sm:gap-5"></div>
+
+    <!-- SLIDE UP / LOAD MORE BUTTON -->
+    <div id="products-more-container" class="text-center pt-2 pb-4">
+      <button
+        id="products-more-btn"
+        onclick="loadMoreProducts()"
+        class="bg-white hover:bg-gray-100 text-gray-900 border-2 border-gray-300 font-extrabold text-sm px-6 py-3 rounded-2xl shadow-2xs transition cursor-pointer"
+      >
+        Slide Up / Show More Products
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 3: PACKAGES PAGE (ALL 13 PACKAGES 1-BY-1 STACKED)       -->
+  <!-- ============================================================ -->
+  <div id="view-packages" class="page-view hidden space-y-6">
+    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-2xs">
+      <span class="inline-block bg-red-100 text-[#c62828] text-xs font-extrabold px-3 py-1 rounded-full mb-1">All 13 Wholesale Bundles</span>
+      <h2 class="text-xl sm:text-2xl font-black text-gray-900">Complete Bike Modification Packages</h2>
+      <p class="text-xs sm:text-sm text-gray-500 mt-1">Tap any package to select quantity and add it to your cart.</p>
+    </div>
+
+    <!-- ALL 13 PACKAGES RENDERED HERE -->
+    <div id="packages-page-list" class="flex flex-col gap-7"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 4: SOCIAL PAGE (SHORTS, TIKTOKS, REELS, PHOTOS)         -->
+  <!-- ============================================================ -->
+  <div id="view-social" class="page-view hidden space-y-5">
+
+    <!-- SOCIAL HERO & FOLLOW BAR -->
+    <div class="bg-gradient-to-br from-gray-900 via-[#1f1215] to-[#7f1d1d] text-white rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-white/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">Official Social Hub</span>
+          <h2 class="text-xl sm:text-2xl font-black">Discount Auto Parts Videos &amp; Posts</h2>
+          <p class="text-xs sm:text-sm text-gray-300 mt-0.5 urdu text-right sm:text-left">ہمارے تمام اکاؤنٹس کو فالو کریں اور بائیک موڈیفیکیشن کی نئی ویڈیوز دیکھیں</p>
+        </div>
+      </div>
+
+      <!-- 4 PLATFORM QUICK FOLLOW CHIPS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+        <a href="https://www.tiktok.com/@discountauto1" target="_blank" rel="noopener" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 px-3 py-2.5 rounded-xl transition">
+          <span class="w-8 h-8 rounded-lg bg-black flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold leading-none">TikTok</p>
+            <p class="text-[10px] text-gray-300 truncate mt-0.5">@discountauto1</p>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/discount_auto_township" target="_blank" rel="noopener" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 px-3 py-2.5 rounded-xl transition">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 stroke-white" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold leading-none">Instagram</p>
+            <p class="text-[10px] text-gray-300 truncate mt-0.5">@DISCOUNT_AUTO_786</p>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@discountauto786" target="_blank" rel="noopener" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 px-3 py-2.5 rounded-xl transition">
+          <span class="w-8 h-8 rounded-lg bg-[#ff0000] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold leading-none">YouTube</p>
+            <p class="text-[10px] text-gray-300 truncate mt-0.5">@discountauto786</p>
+          </div>
+        </a>
+
+        <a href="https://www.facebook.com/profile.php?id=104663822425600&hr=1&wtsid=rdr_0O0L85qg7no9hiLY6" target="_blank" rel="noopener" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 px-3 py-2.5 rounded-xl transition">
+          <span class="w-8 h-8 rounded-lg bg-[#1877f2] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V13h2.7v8z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold leading-none">Facebook</p>
+            <p class="text-[10px] text-gray-300 truncate mt-0.5">Discount Auto Parts</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- POPULAR AND LATEST POSTS FROM ALL PLATFORMS -->
+    <!-- SOCIAL FEED 2-COLUMN GRID WITH SLIDE-UP REVEAL -->
+    <div id="social-feed-grid" class="grid grid-cols-2 gap-3 sm:gap-5"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 5: ABOUT PAGE (MAPS ICON LINK, NO IFRAME EMBED)         -->
+  <!-- ============================================================ -->
+  <div id="view-about" class="page-view hidden space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200 shadow-2xs space-y-6">
+      <div class="border-b border-gray-100 pb-4">
+        <span class="inline-block bg-red-100 text-[#c62828] text-xs font-extrabold px-3 py-1 rounded-full mb-2">About Our Wholesale Store</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Discount Auto Parts - Lahore</h2>
+        <p class="text-sm sm:text-base text-gray-600 mt-2 leading-relaxed">
+          Located at Al Kareem Chowk Township Lahore, <strong>Discount Auto Parts</strong> supplies genuine and heavy-duty replacement spare parts, tyres, complete body decoration kits, and engine components for Honda CD70, China 70, and CG125 at unbeatable wholesale rates.
+        </p>
+      </div>
+
+      <!-- COMBINED OFFICIAL EMAIL & WHATSAPP CONTACT CARD -->
+      <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 sm:p-5 space-y-3">
+        <a href="mailto:Contact@DiscountAutoParts.pk" class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition">
+          <div class="w-11 h-11 rounded-xl bg-[#dc2626] text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="min-w-0"><p class="text-[11px] font-extrabold uppercase text-red-700">Official Email</p><p class="text-sm sm:text-base font-black text-gray-900 truncate">Contact@DiscountAutoParts.pk</p></div>
+        </a>
+        <div class="border-t border-gray-200"></div>
+        <a href="https://wa.me/923255200550" target="_blank" rel="noopener" class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition">
+          <div class="w-11 h-11 rounded-xl bg-[#16a34a] text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.2.1-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4c0-.1 0-.2 0-.4-.1-.4-.7-1.7-.7-1.8-.1-.2-.3-.2-.5-.2h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.8 2.5c.1.2 1.6 2.5 3.8 3.4.5.2.9.3 1.4.1.4-.1 1.5-.6 1.7-1.1.2-.5.2-1 .1-1.1z"/></svg>
+          </div>
+          <div><p class="text-[11px] font-extrabold uppercase text-green-700">Phone &amp; WhatsApp</p><p class="text-sm sm:text-base font-black text-gray-900">0325-5200550</p></div>
+        </a>
+      </div>
+
+      <!-- GOOGLE MAPS ICON CARD (NO EMBEDDED MAP) -->
+      <a
+        href="https://maps.app.goo.gl/eX7x9QE4P7WgwZaA8"
+        target="_blank"
+        rel="noopener"
+        class="flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 via-emerald-50 to-amber-50 border-2 border-blue-200 hover:border-blue-400 transition group"
+      >
+        <div class="flex items-center gap-4">
+          <!-- PROMINENT GOOGLE MAPS PIN ICON -->
+          <div class="w-11 h-11 rounded-full bg-[#4285f4] text-white shadow-md flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+            <svg class="w-6 h-6" viewBox="0 0 48 48">
+              <path fill="#48b564" d="M35.76,26.36h0.01c0,0-3.77,5.53-6.94,9.64c-2.74,3.55-3.54,6.59-3.77,8.06C24.97,44.6,24.53,45,24,45s-0.97-0.4-1.06-0.94c-0.23-1.47-1.03-4.51-3.77-8.06c-0.42-0.55-0.85-1.12-1.28-1.7L28.24,22l8.33-9.88C37.49,14.05,38,16.21,38,18.5C38,21.4,37.17,24.09,35.76,26.36z"/>
+              <path fill="#fcc60e" d="M28.24,22L17.89,34.3c-2.82-3.78-5.66-7.94-5.66-7.94h0.01c-0.3-0.48-0.57-0.97-0.8-1.48L19.76,15c-0.79,0.95-1.26,2.17-1.26,3.5c0,3.04,2.46,5.5,5.5,5.5C25.71,24,27.24,23.22,28.24,22z"/>
+              <path fill="#2c85eb" d="M28.4,4.74l-8.57,10.18L13.27,9.2C15.83,6.02,19.69,4,24,4C25.54,4,27.02,4.26,28.4,4.74z"/>
+              <path fill="#ed5748" d="M19.83,14.92L19.76,15l-8.32,9.88C10.52,22.95,10,20.79,10,18.5c0-3.54,1.23-6.79,3.27-9.3L19.83,14.92z"/>
+              <path fill="#5695f6" d="M28.24,22c0.79-0.95,1.26-2.17,1.26-3.5c0-3.04-2.46-5.5-5.5-5.5c-1.71,0-3.24,0.78-4.24,2L28.4,4.74c3.59,1.22,6.53,3.91,8.17,7.38L28.24,22z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md mb-1">Google Maps Location</span>
+            <h3 class="text-base sm:text-lg font-black text-gray-900">Open Shop Location in Google Maps</h3>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">22 Abu Bakar Road, Block 5, Sector B1, Al Kareem Chowk Township, Lahore</p>
+          </div>
+        </div>
+        <span class="bg-blue-600 group-hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 shadow-xs">
+          Directions &rarr;
+        </span>
+      </a>
+
+      <!-- ALL 4 SOCIAL MEDIA ACCOUNTS -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-black text-gray-900">Official Social Media Channels</h3>
+          <span class="urdu text-sm font-bold text-[#c62828]">ہمارے تمام اکاؤنٹس کو فالو کریں</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <a href="https://www.tiktok.com/@discountauto1" target="_blank" rel="noopener" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-gray-900 text-white hover:bg-black transition text-center group">
+            <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </div>
+            <span class="font-extrabold text-sm">TikTok</span>
+            <span class="text-xs text-gray-300 mt-0.5">@discountauto1</span>
+          </a>
+
+          <a href="https://www.instagram.com/discount_auto_township" target="_blank" rel="noopener" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-700 text-white hover:opacity-95 transition text-center group">
+            <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </div>
+            <span class="font-extrabold text-sm">Instagram</span>
+            <span class="text-[11px] text-pink-100 mt-0.5 truncate max-w-full">@DISCOUNT_AUTO_786</span>
+          </a>
+
+          <a href="https://www.youtube.com/@discountauto786" target="_blank" rel="noopener" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#ff0000] text-white hover:bg-red-700 transition text-center group">
+            <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </div>
+            <span class="font-extrabold text-sm">YouTube</span>
+            <span class="text-xs text-red-100 mt-0.5">@discountauto786</span>
+          </a>
+
+          <a href="https://www.facebook.com/profile.php?id=104663822425600&hr=1&wtsid=rdr_0O0L85qg7no9hiLY6" target="_blank" rel="noopener" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#1877f2] text-white hover:bg-blue-700 transition text-center group">
+            <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.8-.1-1.7-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V13h2.7v8z"/></svg>
+            </div>
+            <span class="font-extrabold text-sm">Facebook</span>
+            <span class="text-xs text-blue-100 mt-0.5">Discount Auto Parts</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== CLEAN MINIMAL COPYRIGHT FOOTER (NO CONTACT/SOCIAL/MAP) ==================== -->
+<footer class="py-5 px-4 text-center mt-auto">
+  <p class="text-xs text-gray-400">&copy; Discount Auto Parts. All Rights Reserved.</p>
+</footer>
+
+<!-- ==================== PRODUCT / PACKAGE POP-UP MODAL ==================== -->
+<div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+  <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-gray-200">
+    <!-- Top Bar with Back Button -->
+    <div class="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-200">
+      <button
+        onclick="closeItemModal()"
+        class="inline-flex items-center gap-1.5 text-gray-800 hover:text-black bg-white border border-gray-300 px-3.5 py-1.5 rounded-xl font-extrabold text-sm shadow-2xs transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Back
+      </button>
+      <span id="modal-tag" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-red-100 text-[#c62828]">
+        Category
+      </span>
+    </div>
+
+    <!-- Image Preview -->
+    <div id="modal-visual-box" class="bg-gray-100 w-full aspect-square max-h-64 flex items-center justify-center overflow-hidden p-3"></div>
+
+    <!-- Details & Quantity Controls -->
+    <div class="p-5 space-y-4">
+      <div>
+        <h3 id="modal-name" class="text-xl font-black text-gray-900 leading-snug">Item Name</h3>
+        <p id="modal-weight-text" class="text-xs font-bold text-gray-500 mt-0.5 hidden"></p>
+        <p id="modal-description" class="text-sm text-gray-600 mt-1.5 leading-relaxed">Details</p>
+      </div>
+
+      <div class="flex items-baseline gap-3">
+        <span id="modal-sale-price" class="text-2xl sm:text-3xl font-black text-[#c62828]">Rs. 0</span>
+        <span id="modal-old-price" class="text-base text-gray-400 line-through">Rs. 0</span>
+      </div>
+
+      <!-- Quantity Selector -->
+      <div class="flex items-center justify-between bg-gray-50 p-3 rounded-2xl border border-gray-200">
+        <span class="font-bold text-sm text-gray-700">Quantity:</span>
+        <div class="flex items-center gap-3">
+          <button onclick="adjustModalQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-gray-300 font-black text-lg text-gray-800 hover:bg-gray-100 active:scale-95 transition cursor-pointer">&minus;</button>
+          <span id="modal-qty-val" class="w-8 text-center font-black text-lg text-gray-900">1</span>
+          <button onclick="adjustModalQty(1)" class="w-10 h-10 rounded-xl bg-white border border-gray-300 font-black text-lg text-gray-800 hover:bg-gray-100 active:scale-95 transition cursor-pointer">+</button>
+        </div>
+      </div>
+
+      <!-- Back + Add to Cart Buttons -->
+      <div class="grid grid-cols-3 gap-2.5 pt-1">
+        <button onclick="closeItemModal()" class="col-span-1 py-3.5 px-3 rounded-2xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-extrabold text-sm transition cursor-pointer">
+          Back
+        </button>
+        <button onclick="confirmAddToCart()" class="col-span-2 py-3.5 px-4 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>Add to Cart</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SOCIAL VIDEO / POST PREVIEW MODAL ==================== -->
+<div id="social-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+  <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-gray-200">
+    <div class="flex items-center justify-between px-4 py-3 bg-gray-900 text-white">
+      <button onclick="closeSocialModal()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm cursor-pointer">
+        &larr; Back
+      </button>
+      <span id="social-modal-platform" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-red-600">Platform</span>
+    </div>
+
+    <div id="social-modal-preview" class="relative w-full aspect-[4/3] bg-gray-900 flex items-center justify-center overflow-hidden"></div>
+
+    <div class="p-5 space-y-4">
+      <div>
+        <div class="flex items-center justify-between text-xs font-bold text-gray-500 mb-1">
+          <span id="social-modal-handle">@discountauto1</span>
+          <span id="social-modal-stats">12.4K Views</span>
+        </div>
+        <h3 id="social-modal-title" class="text-lg font-black text-gray-900 leading-snug">Post Title</h3>
+        <p id="social-modal-caption" class="text-sm text-gray-600 mt-1.5 leading-relaxed">Caption</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <button onclick="closeSocialModal()" class="col-span-1 py-3 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-extrabold text-sm cursor-pointer">
+          Back
+        </button>
+        <a id="social-modal-external-link" href="#" target="_blank" rel="noopener" class="col-span-2 py-3 px-4 rounded-xl bg-[#dc2626] hover:bg-red-700 text-white font-extrabold text-sm text-center shadow transition flex items-center justify-center gap-2">
+          <span>Watch on Platform</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+<div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+  <div onclick="closeCartDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col z-10">
+    <div class="px-5 py-4 bg-[#c62828] text-white flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <h3 class="text-lg font-black">Wholesale Order Cart</h3>
+      </div>
+      <button onclick="closeCartDrawer()" class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-xl text-sm font-bold cursor-pointer">
+        Close &times;
+      </button>
+    </div>
+
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50"></div>
+
+    <div class="p-4 bg-white border-t border-gray-200 space-y-3 shrink-0">
+      <div class="flex items-center justify-between text-base font-black text-gray-900">
+        <span>Total Wholesale Bill:</span>
+        <span id="cart-subtotal-text" class="text-xl text-[#c62828]">Rs. 0</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <input type="text" id="order-cust-name" placeholder="Your Name" class="px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#16a34a]">
+        <input type="tel" id="order-cust-phone" placeholder="Mobile Number" class="px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#16a34a]">
+        <input type="text" id="order-cust-city" placeholder="City / Delivery Address" class="col-span-2 px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#16a34a]">
+      </div>
+
+      <button
+        onclick="sendCartToWhatsApp()"
+        class="w-full py-3.5 px-4 rounded-2xl bg-[#16a34a] hover:bg-[#12813b] text-white font-black text-base shadow-lg flex items-center justify-center gap-2 transition cursor-pointer"
+      >
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4c.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.8 3.4.5.2.9.3 1.2.4.5.2 1 .1 1.4.1.4-.1 1.5-.6 1.7-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/>
+        </svg>
+        <span>Complete Order on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SELLER PRODUCT MANAGER MODAL ==================== -->
+<div id="product-manager-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-3 sm:p-5" aria-hidden="true">
+  <button type="button" class="absolute inset-0 bg-black/60" onclick="closeProductManager()" aria-label="Close product manager"></button>
+  <section class="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white p-4 sm:p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="product-manager-title">
+    <div class="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-red-700">Seller Mode</p>
+        <h2 id="product-manager-title" class="text-xl font-black text-gray-900">Add Product</h2>
+        <p class="text-xs text-gray-500 mt-1">Product changes are saved through your Cloudflare Worker API.</p>
+      </div>
+      <button type="button" onclick="closeProductManager()" class="rounded-xl bg-gray-100 px-3 py-2 text-sm font-bold text-gray-700">Close</button>
+    </div>
+    <form id="product-manager-form" class="space-y-3" onsubmit="event.preventDefault(); saveManagedProduct();">
+      <input type="hidden" id="manager-product-id">
+      <div>
+        <label for="manager-product-name" class="block text-sm font-bold text-gray-700 mb-1">Product name</label>
+        <input id="manager-product-name" required maxlength="120" class="w-full rounded-xl border border-gray-300 px-3 py-3 text-base" placeholder="e.g. CD70 Front Mudguard">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="manager-product-price" class="block text-sm font-bold text-gray-700 mb-1">Sale price (Rs.)</label>
+          <input id="manager-product-price" type="number" min="0" step="1" required class="w-full rounded-xl border border-gray-300 px-3 py-3" placeholder="2500">
+        </div>
+        <div>
+          <label for="manager-product-cut-price" class="block text-sm font-bold text-gray-700 mb-1">Cut / old price (Rs.)</label>
+          <input id="manager-product-cut-price" type="number" min="0" step="1" class="w-full rounded-xl border border-gray-300 px-3 py-3" placeholder="3000">
+        </div>
+        <div>
+          <label for="manager-product-quantity" class="block text-sm font-bold text-gray-700 mb-1">Quantity / stock</label>
+          <input id="manager-product-quantity" type="number" min="0" step="1" value="1" class="w-full rounded-xl border border-gray-300 px-3 py-3">
+        </div>
+        <div>
+          <label for="manager-product-category" class="block text-sm font-bold text-gray-700 mb-1">Category</label>
+          <select id="manager-product-category" class="w-full rounded-xl border border-gray-300 px-3 py-3 bg-white">
+            <option>CD70</option><option>China 70</option><option>CG125</option><option>Tyres</option><option>Gears</option><option>Lights &amp; Meters</option><option>Body &amp; Tanki</option><option>Engine Parts</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="manager-product-offer" class="block text-sm font-bold text-gray-700 mb-1">Offer tag (optional)</label>
+        <input id="manager-product-offer" maxlength="40" class="w-full rounded-xl border border-gray-300 px-3 py-3" placeholder="e.g. Special Offer / New Arrival">
+      </div>
+      <div>
+        <label for="manager-product-description" class="block text-sm font-bold text-gray-700 mb-1">Description</label>
+        <textarea id="manager-product-description" rows="2" maxlength="500" class="w-full rounded-xl border border-gray-300 px-3 py-3" placeholder="Product details"></textarea>
+      </div>
+      <div class="rounded-2xl border border-gray-200 p-3 space-y-2">
+        <label for="manager-product-image-file" class="block text-sm font-bold text-gray-700">Product image (ImgBB upload)</label>
+        <input id="manager-product-image-file" type="file" accept="image/*" class="block w-full text-sm text-gray-600">
+        <button id="manager-upload-image-btn" type="button" onclick="uploadProductImageToImgBB()" class="w-full rounded-xl bg-gray-900 text-white font-bold py-2.5">Upload image to ImgBB</button>
+        <p id="manager-upload-status" class="text-xs text-gray-500" aria-live="polite">Or paste an existing image URL below.</p>
+        <label for="manager-product-image-url" class="block text-xs font-bold text-gray-600">Image URL</label>
+        <input id="manager-product-image-url" type="url" class="w-full rounded-xl border border-gray-300 px-3 py-3 text-sm" placeholder="https://i.ibb.co/...">
+      </div>
+      <p id="product-manager-error" class="hidden text-sm font-semibold text-red-700" role="alert" aria-live="polite"></p>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeProductManager()" class="flex-1 rounded-xl bg-gray-100 py-3 font-extrabold text-gray-700">Cancel</button>
+        <button id="manager-save-product-btn" type="submit" class="flex-1 rounded-xl bg-[#c62828] py-3 font-extrabold text-white">Save Product</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- ==================== ADMIN LOGIN MODAL ==================== -->
+<div id="admin-login-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" aria-hidden="true">
+  <button type="button" class="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onclick="closeAdminModal()" aria-label="Close admin login"></button>
+  <section class="relative z-10 w-full max-w-sm rounded-3xl bg-white p-5 sm:p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="flex items-start justify-between gap-3 mb-5">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-red-700">Restricted access</p>
+        <h2 id="admin-login-title" class="text-xl font-black text-gray-900 mt-1">Admin Login</h2>
+        <p class="text-sm text-gray-500 mt-1">Enter your admin PIN to unlock seller tools.</p>
+      </div>
+      <button type="button" onclick="closeAdminModal()" class="rounded-xl bg-gray-100 hover:bg-gray-200 px-3 py-2 text-sm font-bold text-gray-700">Close</button>
+    </div>
+    <form id="admin-login-form" onsubmit="event.preventDefault(); submitAdminPin()">
+      <label for="admin-pin-input" class="block text-sm font-bold text-gray-700 mb-2">Admin PIN</label>
+      <input id="admin-pin-input" name="adminPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" maxlength="32" placeholder="Enter PIN" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100" required>
+      <p id="admin-login-error" class="hidden text-sm font-semibold text-red-700 mt-3" role="alert" aria-live="polite"></p>
+      <button id="admin-unlock-btn" type="submit" class="w-full mt-4 rounded-xl bg-[#c62828] hover:bg-[#a61b1b] text-white font-extrabold py-3.5 transition">Unlock</button>
+    </form>
+  </section>
+</div>
+
+<!-- ==================== TOAST NOTIFICATION ==================== -->
+<div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-gray-900 text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full shadow-xl items-center gap-2">
+  <span class="w-2.5 h-2.5 rounded-full bg-[#16a34a]"></span>
+  <span id="toast-banner-text">Added to cart</span>
+</div>
+
+<script>
+// ============================================================
+// 1. CONSTANTS & SVG ARTWORK GENERATOR FOR BIKE PARTS
+// ============================================================
+const WHATSAPP_NUMBER = "923255200550";
+const GITHUB_IMAGE_FOLDER = "";
+
+// ============================================================
+// ADMIN AUTHENTICATION (Cloudflare Worker verification required)
+// ============================================================
+const WORKER_URL = "https://discount-auto-api.discountautopartsmanage.workers.dev";
+const ADMIN_SESSION_KEY = "dap_admin_session_token";
+const IMGBB_API_KEY = "REPLACE_WITH_IMGBB_API_KEY"; // Configure an ImgBB API key to enable direct uploads.
+let productsLoaded = false;
+let productsLoading = false;
+
+
+function isAdminUnlocked() {
+  try { return Boolean(sessionStorage.getItem(ADMIN_SESSION_KEY)); }
+  catch (error) { return false; }
+}
+
+function refreshAdminUI() {
+  const unlocked = isAdminUnlocked();
+  document.body.classList.toggle("admin-unlocked", unlocked);
+  const loginButton = document.getElementById("admin-login-menu-btn");
+  const sellerPanel = document.getElementById("seller-mode-menu");
+  if (loginButton) loginButton.classList.toggle("hidden", unlocked);
+  if (sellerPanel) sellerPanel.classList.toggle("hidden", !unlocked);
+  if (unlocked && !productsLoaded && !productsLoading) loadProductsFromAPI(false);
+}
+
+function openMenuDrawer() {
+  const drawer = document.getElementById("site-menu-drawer");
+  drawer.classList.remove("hidden");
+  drawer.setAttribute("aria-hidden", "false");
+  refreshAdminUI();
+}
+
+function closeMenuDrawer() {
+  const drawer = document.getElementById("site-menu-drawer");
+  drawer.classList.add("hidden");
+  drawer.setAttribute("aria-hidden", "true");
+}
+
+function openAdminModal() {
+  const modal = document.getElementById("admin-login-modal");
+  const error = document.getElementById("admin-login-error");
+  const input = document.getElementById("admin-pin-input");
+  error.textContent = "";
+  error.classList.add("hidden");
+  input.value = "";
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  modal.setAttribute("aria-hidden", "false");
+  setTimeout(() => input.focus(), 50);
+}
+
+function closeAdminModal() {
+  const modal = document.getElementById("admin-login-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+async function submitAdminPin() {
+  const input = document.getElementById("admin-pin-input");
+  const error = document.getElementById("admin-login-error");
+  const button = document.getElementById("admin-unlock-btn");
+  const pin = input.value.trim();
+
+  error.classList.add("hidden");
+  error.textContent = "";
+
+  if (!pin) {
+    error.textContent = "Please enter your admin PIN.";
+    error.classList.remove("hidden");
+    return;
+  }
+  if (!WORKER_URL) {
+    error.textContent = "Backend not connected yet. Configure WORKER_URL to enable secure login.";
+    error.classList.remove("hidden");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Verifying...";
+  try {
+    const response = await fetch(`${WORKER_URL.replace(/\/$/, "")}/login`, {
+      method: "POST",
+      headers: { "X-Admin-Pin": pin, "Accept": "application/json" }
+    });
+    let data = {};
+    try { data = await response.json(); } catch (parseError) {}
+    if (!response.ok) {
+      throw new Error(data.message || data.error || "Incorrect PIN or login not authorized.");
+    }
+    const token = data.token || data.sessionToken || data.session_token;
+    if (!token) {
+      throw new Error("Backend response did not include a session token. Check your Worker login response.");
+    }
+    sessionStorage.setItem(ADMIN_SESSION_KEY, token);
+    refreshAdminUI();
+    closeAdminModal();
+    loadProductsFromAPI(true);
+    triggerToast("Seller Mode activated");
+  } catch (err) {
+    error.textContent = err.message || "Unable to verify PIN. Please try again.";
+    error.classList.remove("hidden");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Unlock";
+  }
+}
+
+function logoutAdmin() {
+  try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (error) {}
+  refreshAdminUI();
+  closeMenuDrawer();
+  closeAdminModal();
+  triggerToast("Seller Mode logged out");
+}
+
+
+function getPartSVG(type, accent = "#c62828") {
+  const icons = {
+    tank: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><rect x="14" y="42" width="76" height="36" rx="18" fill="${accent}"/><path d="M24 56h54" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="42" r="6" fill="#d1d5db"/><rect x="84" y="54" width="24" height="22" rx="5" fill="#1f2937"/><text x="34" y="71" fill="#fff" font-size="10" font-weight="900">70/125</text></svg>`,
+    tyre: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><circle cx="60" cy="60" r="44" fill="none" stroke="#1f2937" stroke-width="18"/><circle cx="60" cy="60" r="44" fill="none" stroke="#4b5563" stroke-width="18" stroke-dasharray="6 6"/><circle cx="60" cy="60" r="26" fill="none" stroke="#9ca3af" stroke-width="4"/><circle cx="60" cy="60" r="8" fill="${accent}"/><path d="M60 34v52M34 60h52M42 42l36 36M78 42L42 78" stroke="#9ca3af" stroke-width="2.5"/></svg>`,
+    gear: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><circle cx="52" cy="60" r="30" fill="none" stroke="#374151" stroke-width="10" stroke-dasharray="7 5"/><circle cx="52" cy="60" r="18" fill="none" stroke="${accent}" stroke-width="4"/><circle cx="92" cy="60" r="14" fill="none" stroke="#374151" stroke-width="6" stroke-dasharray="5 4"/><path d="M52 30h40M52 90h40" stroke="#6b7280" stroke-width="4" stroke-dasharray="4 4"/></svg>`,
+    light: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><circle cx="60" cy="60" r="34" fill="#111827" stroke="#9ca3af" stroke-width="6"/><circle cx="60" cy="60" r="22" fill="#fef08a"/><circle cx="60" cy="60" r="10" fill="#ffffff"/><path d="M98 46l12-6M98 60h14M98 74l12 6" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></svg>`,
+    engine: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><rect x="34" y="28" width="52" height="44" rx="6" fill="#6b7280"/><path d="M34 38h52M34 48h52M34 58h52" stroke="#e5e7eb" stroke-width="3"/><rect x="24" y="70" width="72" height="26" rx="10" fill="#374151"/><circle cx="64" cy="83" r="9" fill="${accent}"/></svg>`,
+    exhaust: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><path d="M18 46h26l14 22h46" fill="none" stroke="#9ca3af" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="59" width="52" height="18" rx="9" fill="#d1d5db" stroke="#4b5563" stroke-width="3"/><circle cx="102" cy="68" r="4" fill="#111827"/></svg>`,
+    shock: `<svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28"><circle cx="60" cy="22" r="8" fill="none" stroke="#374151" stroke-width="5"/><rect x="56" y="30" width="8" height="60" fill="#9ca3af"/><path d="M46 40h28M46 50h28M46 60h28M46 70h28M46 80h28" stroke="${accent}" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="98" r="8" fill="none" stroke="#374151" stroke-width="5"/></svg>`
+  };
+  return icons[type] || icons.engine;
+}
+
+// ============================================================
+// 2. DATA CATALOGS: 24 SPARE PARTS, 13 PACKAGES, SOCIAL POSTS
+// ============================================================
+const PRODUCT_SUBCATEGORIES = [
+  "All Products",
+  "CD70",
+  "China 70",
+  "CG125",
+  "Tyres",
+  "Gears",
+  "Lights & Meters",
+  "Body & Tanki",
+  "Engine Parts"
+];
+
+let SPARE_PARTS_CATALOG = [];
+
+// ALL 13 ORIGINAL WHOLESALE PACKAGES
+const WHOLESALE_PACKAGES = [
+  { id: "pkg-1", num: 1, name: "Package 1", price: 11500, old: 14000, img: `${GITHUB_IMAGE_FOLDER}package-1.jpg`, desc: "Complete bike makeover wholesale bundle with tanki tapay, mudguards, lights & accessories." },
+  { id: "pkg-2", num: 2, name: "Package 2", price: 21000, old: 26000, img: `${GITHUB_IMAGE_FOLDER}package-2.jpg`, desc: "Mega full-bike restoration wholesale deal including body kit, silencer, rims/parts & fittings." },
+  { id: "pkg-3", num: 3, name: "Package 3", price: 11000, old: 14500, img: `${GITHUB_IMAGE_FOLDER}package-3.jpg`, desc: "Complete CD70 / 70cc body & decoration wholesale package at factory discount." },
+  { id: "pkg-4", num: 4, name: "Package 4", price: 4500, old: 5200, weight: "3.2 Kilogram", img: `${GITHUB_IMAGE_FOLDER}package-4.jpg`, desc: "Heavy-duty wholesale spare parts combo pack (3.2 Kilogram)." },
+  { id: "pkg-5", num: 5, name: "Package 5", price: 2300, old: 2800, img: `${GITHUB_IMAGE_FOLDER}package-5.jpg`, desc: "Essential motorcycle upgrade & lighting accessory wholesale bundle." },
+  { id: "pkg-6", num: 6, name: "Package 6", price: 5500, old: 6500, weight: "3.2 Kilogram", img: `${GITHUB_IMAGE_FOLDER}package-6.jpg`, desc: "Multi-part heavy wholesale kit (3.2 Kilogram) for complete bike refresh." },
+  { id: "pkg-7", num: 7, name: "Package 7", price: 1850, old: 2500, weight: "1.6 Kilogram", img: `${GITHUB_IMAGE_FOLDER}package-7.jpg`, desc: "Compact spare parts & decoration wholesale bundle (1.6 Kilogram)." },
+  { id: "pkg-8", num: 8, name: "Package 8", price: 3200, old: 3800, weight: "2.7 Kilogram", img: `${GITHUB_IMAGE_FOLDER}package-8.jpg`, desc: "Mid-weight wholesale motorcycle spare parts pack (2.7 Kilogram)." },
+  { id: "pkg-9", num: 9, name: "Package 9", price: 13000, old: 16000, img: `${GITHUB_IMAGE_FOLDER}package-9.jpg`, desc: "Full bike transformation wholesale combo with premium chrome & body parts." },
+  { id: "pkg-10", num: 10, name: "Package 10", price: 10500, old: 13000, img: `${GITHUB_IMAGE_FOLDER}package-10.jpg`, desc: "Complete 70cc / 125cc restoration wholesale package." },
+  { id: "pkg-11", num: 11, name: "Package 11", price: 5500, old: 7500, img: `${GITHUB_IMAGE_FOLDER}package-11.jpg`, desc: "Discounted body & chrome accessory wholesale combo." },
+  { id: "pkg-12", num: 12, name: "Package 12", price: 8500, old: 10500, img: `${GITHUB_IMAGE_FOLDER}package-12.jpg`, desc: "Premium spare parts wholesale bundle for complete bike look." },
+  { id: "pkg-13", num: 13, name: "Package 13", price: 23000, old: 26000, img: `${GITHUB_IMAGE_FOLDER}package-13.jpg`, desc: "Ultimate master bike restoration wholesale package." }
+];
+
+// POPULAR SOCIAL MEDIA POSTS (YOUTUBE SHORTS, TIKTOK, INSTAGRAM, PHOTOS & REELS)
+const SOCIAL_POSTS = [
+  {
+    id: "soc-1",
+    platform: "YouTube Shorts",
+    badgeColor: "bg-[#ff0000]",
+    handle: "@discountauto786",
+    url: "https://www.youtube.com/@discountauto786",
+    views: "84.2K Views",
+    likes: "6.4K Likes",
+    duration: "0:58",
+    isVideo: true,
+    gradient: "from-red-700 via-gray-900 to-black",
+    icon: "tank",
+    title: "Purani CD70 Ko Bilkul Zero Meter Bana Diya! 🔥",
+    caption: "Watch full before & after transformation of a 2012 Honda CD70 using our Rs. 11,500 Wholesale Package 1 at Township Lahore."
+  },
+  {
+    id: "soc-2",
+    platform: "TikTok",
+    badgeColor: "bg-black",
+    handle: "@discountauto1",
+    url: "https://www.tiktok.com/@discountauto1",
+    views: "142K Views",
+    likes: "14.8K Likes",
+    duration: "0:42",
+    isVideo: true,
+    gradient: "from-slate-900 via-rose-950 to-black",
+    icon: "exhaust",
+    title: "CG125 Original Kadak Sound Silencer Test 🏍️💨",
+    caption: "Heavy gauge chrome silencer sound check live outside Discount Auto Parts Al Kareem Chowk Township Lahore!"
+  },
+  {
+    id: "soc-3",
+    platform: "Instagram",
+    badgeColor: "bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600",
+    handle: "@DISCOUNT_AUTO_786",
+    url: "https://www.instagram.com/discount_auto_township",
+    views: "49.5K Plays",
+    likes: "4.1K Likes",
+    duration: "0:35",
+    isVideo: true,
+    gradient: "from-purple-900 via-pink-900 to-gray-950",
+    icon: "light",
+    title: "New LED Projector Lights & Smoked Indicators Unboxing ✨",
+    caption: "Wholesale rates on all fancy bike lights, meters, and cafe-racer accessories. Order on WhatsApp 0325-5200550."
+  },
+  {
+    id: "soc-4",
+    platform: "Photos & Reels",
+    badgeColor: "bg-[#1877f2]",
+    handle: "Discount Auto Parts",
+    url: "https://www.facebook.com/profile.php?id=104663822425600&hr=1&wtsid=rdr_0O0L85qg7no9hiLY6",
+    views: "31.8K Views",
+    likes: "2.9K Likes",
+    duration: "Photo Post",
+    isVideo: false,
+    gradient: "from-blue-900 via-slate-900 to-gray-950",
+    icon: "tyre",
+    title: "Fresh Stock of Servis, Panther & Diamond Tyres Arrived!",
+    caption: "4-Ply & 6-Ply front and rear tyres for CD70, China 70, and CG125 available at wholesale shop rates."
+  },
+  {
+    id: "soc-5",
+    platform: "TikTok",
+    badgeColor: "bg-black",
+    handle: "@discountauto1",
+    url: "https://www.tiktok.com/@discountauto1",
+    views: "96.7K Views",
+    likes: "9.2K Likes",
+    duration: "0:51",
+    isVideo: true,
+    gradient: "from-zinc-900 via-red-900 to-black",
+    icon: "gear",
+    title: "Package 4 & Package 6 Weight & Quality Check (3.2 KG)",
+    caption: "No cheap plastic! See the real metal weight of our wholesale spare parts bundles before ordering."
+  },
+  {
+    id: "soc-6",
+    platform: "YouTube Shorts",
+    badgeColor: "bg-[#ff0000]",
+    handle: "@discountauto786",
+    url: "https://www.youtube.com/@discountauto786",
+    views: "63.1K Views",
+    likes: "5.3K Likes",
+    duration: "0:49",
+    isVideo: true,
+    gradient: "from-red-950 via-neutral-900 to-black",
+    icon: "engine",
+    title: "CG125 Deluxe Complete Tanki Tapay & Engine Parts Review",
+    caption: "Direct wholesale prices for mechanics, shopkeepers, and individual bike lovers across Pakistan."
+  },
+  {
+    id: "soc-7",
+    platform: "Instagram",
+    badgeColor: "bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600",
+    handle: "@DISCOUNT_AUTO_786",
+    url: "https://www.instagram.com/discount_auto_township",
+    views: "28.4K Plays",
+    likes: "3.4K Likes",
+    duration: "0:29",
+    isVideo: true,
+    gradient: "from-pink-950 via-gray-900 to-black",
+    icon: "shock",
+    title: "Customer Bike Makeover Delivery at Township Lahore 🙌",
+    caption: "Another happy customer riding out with a brand-new look! Visit 22 Abu Bakar Road, Al Kareem Chowk."
+  },
+  {
+    id: "soc-8",
+    platform: "Photos & Reels",
+    badgeColor: "bg-[#1877f2]",
+    handle: "Discount Auto Parts",
+    url: "https://www.facebook.com/profile.php?id=104663822425600&hr=1&wtsid=rdr_0O0L85qg7no9hiLY6",
+    views: "19.2K Views",
+    likes: "1.8K Likes",
+    duration: "Gallery",
+    isVideo: false,
+    gradient: "from-emerald-950 via-gray-900 to-black",
+    icon: "tank",
+    title: "All 13 Wholesale Modification Packages Price List",
+    caption: "Save up to Rs. 5,000 on complete bike spare parts packages. Cash on delivery & cargo available nationwide."
+  }
+];
+
+
+// Latest posts shown separately from the popular collection.
+const LATEST_SOCIAL_POSTS = [
+  { id:"latest-yt", platform:"YouTube Shorts", badgeColor:"bg-[#ff0000]", handle:"@discountauto786", url:"https://www.youtube.com/@discountauto786", views:"New upload", likes:"", duration:"0:34", isVideo:true, gradient:"from-red-800 via-gray-900 to-black", icon:"engine", title:"Latest CD70 Spare Parts Update", caption:"New arrivals and wholesale parts update from Discount Auto Parts." },
+  { id:"latest-tt", platform:"TikTok", badgeColor:"bg-black", handle:"@discountauto1", url:"https://www.tiktok.com/@discountauto1", views:"Latest", likes:"", duration:"0:27", isVideo:true, gradient:"from-slate-900 via-rose-950 to-black", icon:"exhaust", title:"Bike Accessories New Stock", caption:"See the latest motorcycle accessories and parts in store." },
+  { id:"latest-ig", platform:"Instagram", badgeColor:"bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600", handle:"@DISCOUNT_AUTO_786", url:"https://www.instagram.com/discount_auto_township", views:"Latest", likes:"", duration:"0:31", isVideo:true, gradient:"from-purple-900 via-pink-900 to-gray-950", icon:"light", title:"Fresh Modification Ideas", caption:"Latest bike modification products and ideas." }
+];
+
+// ============================================================
+// 3. STATE MANAGEMENT
+// ============================================================
+let activeView = "home";
+let activeProductSubCat = "All Products";
+let activeSearchText = "";
+let productsShownLimit = 6; // Starts with 6 (3 rows of 2x2) and reveals more on slide-up
+let activeSocialFilter = "All";
+
+let modalCurrentItem = null;
+let modalCurrentQty = 1;
+
+let cartItems = [];
+try {
+  const stored = localStorage.getItem("dap_cart_v2");
+  if (stored) cartItems = JSON.parse(stored);
+} catch (e) {
+  cartItems = [];
+}
+
+function formatPKR(val) {
+  return Number(val).toLocaleString("en-PK");
+}
+
+// ============================================================
+// 4. NAVIGATION CONTROLLER
+// ============================================================
+function navigateTo(viewName, optionalSubCategory = null) {
+  activeView = viewName;
+
+  document.querySelectorAll(".page-view").forEach(el => el.classList.add("hidden"));
+  const targetView = document.getElementById(`view-${viewName}`);
+  if (targetView) targetView.classList.remove("hidden");
+
+  document.querySelectorAll(".main-nav-pill").forEach(btn => {
+    const isCurrent = btn.getAttribute("data-nav") === viewName;
+    if (isCurrent) {
+      btn.className = "main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-[#dc2626] text-white shadow-xs cursor-pointer";
+    } else {
+      btn.className = "main-nav-pill flex-1 sm:flex-initial px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition whitespace-nowrap bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer";
+    }
+  });
+
+  if (viewName === "products") {
+    if (optionalSubCategory) {
+      activeProductSubCat = optionalSubCategory;
+      productsShownLimit = 6;
+    }
+    renderProductsSubCategories();
+    renderProductsPageGrid();
+  } else if (viewName === "packages") {
+    renderPackagesPageList();
+  } else if (viewName === "social") {
+    renderSocialFeed();
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================
+// 5. HOME PAGE RENDERERS (5 RTL SLIDES + 16 PRODUCTS + 10 PACKAGES)
+// ============================================================
+function renderHomeCarousels() {
+  const popular = SPARE_PARTS_CATALOG.filter(p => p.popular);
+  const tyres = SPARE_PARTS_CATALOG.filter(p => p.category === "Tyres");
+  const viral = SPARE_PARTS_CATALOG.filter(p => p.viral);
+  const latest = SPARE_PARTS_CATALOG.filter(p => p.latest);
+
+  const buildSlideCards = (list) => {
+    const doubled = [...list, ...list];
+    return doubled.map(item => `
+      <div
+        onclick="openItemModal('${item.id}')"
+        class="w-40 sm:w-48 shrink-0 bg-gray-50 hover:bg-red-50/40 border border-gray-200 rounded-2xl p-2.5 sm:p-3 cursor-pointer transition group flex flex-col justify-between"
+      >
+        <div>
+          <div class="w-full aspect-square rounded-xl bg-white border border-gray-100 flex items-center justify-center overflow-hidden mb-2 relative">
+            <img
+              src="${item.img}"
+              alt="${item.name}"
+              class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="hidden w-full h-full items-center justify-center p-2">
+              ${getPartSVG(item.icon, item.accent)}
+            </div>
+          </div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#c62828] bg-red-100 px-2 py-0.5 rounded-md">
+            ${item.category}
+          </span>
+          <h3 class="text-xs sm:text-sm font-extrabold text-gray-900 mt-1.5 line-clamp-2 leading-snug">
+            ${item.name}
+          </h3>
+        </div>
+        <div class="mt-2 pt-2 border-t border-gray-200/70 flex items-center justify-between">
+          <div>
+            <span class="text-sm font-black text-[#c62828] block">Rs. ${formatPKR(item.price)}</span>
+            <span class="text-[11px] text-gray-400 line-through">Rs. ${formatPKR(item.old)}</span>
+          </div>
+          <span class="w-7 h-7 rounded-lg bg-[#16a34a] text-white flex items-center justify-center font-black text-base shadow-2xs group-hover:scale-105 transition">+</span>
+        </div>
+      </div>
+    `).join("");
+  };
+
+  document.getElementById("home-slide-popular").innerHTML = buildSlideCards(popular);
+  document.getElementById("home-slide-tyres").innerHTML = buildSlideCards(tyres);
+  document.getElementById("home-slide-viral").innerHTML = buildSlideCards(viral);
+  document.getElementById("home-slide-latest").innerHTML = buildSlideCards(latest);
+
+  // 5th Slide: Popular Social Media Videos (YouTube, TikTok, Instagram)
+  const doubledSocial = [...SOCIAL_POSTS, ...SOCIAL_POSTS];
+  document.getElementById("home-slide-social").innerHTML = doubledSocial.map(post => `
+    <div
+      onclick="openSocialModal('${post.id}')"
+      class="w-40 sm:w-48 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-b ${post.gradient} text-white border border-gray-800 shadow-xs cursor-pointer group flex flex-col justify-between relative"
+    >
+      <div class="p-2.5 flex items-center justify-between z-10">
+        <span class="${post.badgeColor} text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow-xs">
+          ${post.platform}
+        </span>
+        <span class="text-[10px] font-bold bg-black/50 px-1.5 py-0.5 rounded">
+          ${post.duration}
+        </span>
+      </div>
+
+      <div class="py-4 flex flex-col items-center justify-center relative">
+        <div class="opacity-85 group-hover:scale-105 transition">
+          ${getPartSVG(post.icon, "#ef4444")}
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="w-11 h-11 rounded-full bg-white/90 text-gray-900 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+            <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-black/60 backdrop-blur-2xs">
+        <p class="text-[10px] text-gray-300 font-bold">${post.handle} &bull; ${post.views}</p>
+        <h3 class="text-xs font-extrabold text-white line-clamp-2 mt-0.5 leading-snug">
+          ${post.title}
+        </h3>
+      </div>
+    </div>
+  `).join("");
+}
+
+function escapeProductHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function buildProductGridCard(item) {
+  const productId = encodeURIComponent(String(item.id ?? ""));
+  const name = escapeProductHTML(item.name || "Product");
+  const category = escapeProductHTML(item.category || "Other");
+  const description = escapeProductHTML(item.desc || item.description || "");
+  const image = escapeProductHTML(item.img || item.image || item.imageUrl || "");
+  const price = Number(item.price || 0);
+  const oldPrice = Number(item.old || item.cutPrice || item.cut_price || 0);
+  const offer = escapeProductHTML(item.offerTag || item.offer_tag || item.offer || "");
+  const stock = Number(item.quantity ?? item.stock ?? 0);
+  return `
+    <article
+      onclick="openItemModal(decodeURIComponent('${productId}'))"
+      class="slide-up-card bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between group relative"
+    >
+      <div>
+        <div class="relative w-full aspect-square bg-gray-50 flex items-center justify-center overflow-hidden p-3 border-b border-gray-100">
+          ${offer ? `<span class="product-offer-tag text-[10px] sm:text-xs font-extrabold px-2 py-1 rounded-lg bg-[#dc2626] text-white shadow">${offer}</span>` : ""}
+          ${image ? `<img src="${image}" alt="${name}" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition duration-300" onerror="this.style.display='none';">` : `<div class="w-full h-full flex items-center justify-center">${getPartSVG(item.icon || "engine", item.accent || "#c62828")}</div>`}
+          <span class="absolute bottom-2 left-2 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg bg-white/95 text-gray-800 border border-gray-200 shadow-2xs">${category}</span>
+        </div>
+        <div class="p-3 sm:p-4 pb-1">
+          <h3 class="text-xs sm:text-base font-extrabold text-gray-900 line-clamp-2 leading-snug">${name}</h3>
+          ${description ? `<p class="text-[10px] sm:text-xs text-gray-500 mt-1 line-clamp-2">${description}</p>` : ""}
+          <p class="text-[10px] text-gray-500 mt-1">${stock} in stock</p>
+        </div>
+      </div>
+      <div class="p-3 sm:p-4 pt-2 mt-auto">
+        <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2 mb-2.5">
+          <span class="text-base sm:text-xl font-black text-[#c62828]">Rs. ${formatPKR(price)}</span>
+          ${oldPrice > price ? `<span class="text-xs text-gray-400 line-through">Rs. ${formatPKR(oldPrice)}</span>` : ""}
+        </div>
+        <button type="button" onclick="event.stopPropagation(); openItemModal(decodeURIComponent('${productId}'))" class="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-extrabold text-xs sm:text-sm transition">Select &amp; Add</button>
+        <button type="button" data-admin-only onclick="event.stopPropagation(); editManagedProduct(decodeURIComponent('${productId}'))" class="mt-2 w-full py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 font-extrabold text-xs">Edit Product</button>
+      </div>
+    </article>
+  `;
+}
+function buildPackageStackedCard(pkg) {
+  const waMsg = encodeURIComponent(
+    `Assalamualaikum! I want to order ${pkg.name} from Discount Auto Parts. Price Rs. ${formatPKR(pkg.price)}. Please share order details.`
+  );
+
+  return `
+    <article
+      onclick="openItemModal('${pkg.id}')"
+      class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-2xs hover:shadow-md transition cursor-pointer"
+    >
+      <div class="bg-[#dc2626] text-white text-base sm:text-lg font-extrabold px-4 py-3 rounded-xl mb-4 flex items-center justify-between">
+        <span>${pkg.name}</span>
+        <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg">Wholesale Deal</span>
+      </div>
+
+      <div class="w-full aspect-square max-h-[440px] mx-auto bg-[#f0f1f2] rounded-xl overflow-hidden flex items-center justify-center">
+        <img
+          src="${pkg.img}"
+          alt="${pkg.name}"
+          loading="lazy"
+          class="w-full h-full object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="hidden w-full h-full flex-col items-center justify-center gap-3 text-gray-600 p-6">
+          ${getPartSVG("tank", "#dc2626")}
+          <span class="font-extrabold text-base text-gray-800">${pkg.name} - Wholesale Bundle</span>
+        </div>
+      </div>
+
+      ${pkg.weight ? `
+        <p class="text-center text-sm sm:text-base font-extrabold text-gray-600 mt-4">
+          ${pkg.weight}
+        </p>
+      ` : ""}
+
+      <div class="flex items-center justify-center flex-wrap gap-5 py-4">
+        <span class="text-2xl sm:text-4xl font-black text-[#c62828]">
+          Rs. ${formatPKR(pkg.price)}
+        </span>
+        <span class="text-lg sm:text-2xl text-gray-400 line-through">
+          Rs. ${formatPKR(pkg.old)}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5">
+        <button
+          type="button"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gray-900 hover:bg-black text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>Select Qty &amp; Cart</span>
+        </button>
+
+
+      </div>
+    </article>
+  `;
+}
+
+function renderHomeBottomFeeds() {
+  // 16 Products in 2x2 Grid
+  const sixteenProducts = SPARE_PARTS_CATALOG.slice(0, 16);
+  document.getElementById("home-products-16-grid").innerHTML = sixteenProducts.map(buildProductGridCard).join("");
+
+  // 10 Packages Underneath Products (1-by-1 Stacked)
+  const tenPackages = WHOLESALE_PACKAGES.slice(0, 10);
+  document.getElementById("home-packages-10-list").innerHTML = tenPackages.map(buildPackageStackedCard).join("");
+
+  observeSlideUpCards();
+}
+
+// ============================================================
+// 6. PRODUCTS PAGE RENDERER & SLIDE-UP REVEAL
+// ============================================================
+function normalizeApiProduct(raw, index = 0) {
+  const id = raw.id ?? raw._id ?? raw.productId ?? raw.product_id ?? `api-product-${index}`;
+  return {
+    ...raw,
+    id: String(id),
+    name: String(raw.name ?? raw.title ?? "Unnamed Product"),
+    category: String(raw.category ?? "Other"),
+    subCat: String(raw.subCat ?? raw.subcategory ?? raw.category ?? "Other"),
+    desc: String(raw.desc ?? raw.description ?? ""),
+    price: Number(raw.price ?? raw.salePrice ?? raw.sale_price ?? 0),
+    old: Number(raw.old ?? raw.cutPrice ?? raw.cut_price ?? raw.originalPrice ?? raw.original_price ?? 0),
+    quantity: Number(raw.quantity ?? raw.stock ?? 0),
+    offerTag: String(raw.offerTag ?? raw.offer_tag ?? raw.offer ?? ""),
+    img: String(raw.img ?? raw.image ?? raw.imageUrl ?? raw.image_url ?? "")
+  };
+}
+
+function getAdminToken() {
+  try { return sessionStorage.getItem(ADMIN_SESSION_KEY) || ""; } catch (error) { return ""; }
+}
+
+async function loadProductsFromAPI(showMessage = false) {
+  if (!isAdminUnlocked() || productsLoading) return;
+  productsLoading = true;
+  const status = document.getElementById("seller-products-status");
+  if (status) status.textContent = "Loading products from server…";
+  try {
+    const response = await fetch(`${WORKER_URL.replace(/\/$/, "")}/products`, {
+      method: "GET",
+      headers: { "Accept": "application/json", "Authorization": `Bearer ${getAdminToken()}` }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || `Could not load products (${response.status}).`);
+    const rows = Array.isArray(data) ? data : (data.products || data.items || data.data || []);
+    if (!Array.isArray(rows)) throw new Error("The /products response must contain a products array.");
+    SPARE_PARTS_CATALOG = rows.map(normalizeApiProduct);
+    productsLoaded = true;
+    renderHomeCarousels();
+    renderHomeBottomFeeds();
+    renderProductsSubCategories();
+    renderProductsPageGrid();
+    if (status) status.textContent = `${SPARE_PARTS_CATALOG.length} products loaded.`;
+    if (showMessage) triggerToast(`${SPARE_PARTS_CATALOG.length} products loaded`);
+  } catch (error) {
+    if (status) status.textContent = error.message || "Unable to load products.";
+    if (showMessage) triggerToast(error.message || "Unable to load products");
+    console.error("Product loading failed:", error);
+  } finally {
+    productsLoading = false;
+  }
+}
+
+function openProductManager(product = null) {
+  if (!isAdminUnlocked()) return triggerToast("Unlock Seller Mode first.");
+  const modal = document.getElementById("product-manager-modal");
+  const form = document.getElementById("product-manager-form");
+  form.reset();
+  document.getElementById("manager-product-id").value = product ? product.id : "";
+  document.getElementById("product-manager-title").textContent = product ? "Edit Product" : "Add Product";
+  document.getElementById("manager-save-product-btn").textContent = product ? "Update Product" : "Save Product";
+  document.getElementById("manager-product-name").value = product?.name || "";
+  document.getElementById("manager-product-price").value = product?.price ?? "";
+  document.getElementById("manager-product-cut-price").value = product?.old ?? "";
+  document.getElementById("manager-product-quantity").value = product?.quantity ?? 1;
+  document.getElementById("manager-product-category").value = product?.category || "CD70";
+  document.getElementById("manager-product-offer").value = product?.offerTag || "";
+  document.getElementById("manager-product-description").value = product?.desc || "";
+  document.getElementById("manager-product-image-url").value = product?.img || "";
+  document.getElementById("product-manager-error").classList.add("hidden");
+  document.getElementById("manager-upload-status").textContent = "Or paste an existing image URL below.";
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeProductManager() {
+  const modal = document.getElementById("product-manager-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function editManagedProduct(productId) {
+  if (!isAdminUnlocked()) return;
+  const product = SPARE_PARTS_CATALOG.find(item => String(item.id) === String(productId));
+  if (product) openProductManager(product);
+}
+
+async function uploadProductImageToImgBB() {
+  const fileInput = document.getElementById("manager-product-image-file");
+  const status = document.getElementById("manager-upload-status");
+  const button = document.getElementById("manager-upload-image-btn");
+  const file = fileInput.files?.[0];
+  if (!file) { status.textContent = "Choose an image first."; return; }
+  if (!IMGBB_API_KEY || IMGBB_API_KEY === "REPLACE_WITH_IMGBB_API_KEY") {
+    status.textContent = "ImgBB is not configured yet. Add your ImgBB API key in IMGBB_API_KEY.";
+    return;
+  }
+  const body = new FormData();
+  body.append("image", file);
+  button.disabled = true;
+  button.textContent = "Uploading…";
+  status.textContent = "Uploading image to ImgBB…";
+  try {
+    const response = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`, { method: "POST", body });
+    const data = await response.json();
+    if (!response.ok || !data.success || !data.data?.url) throw new Error(data.error?.message || "ImgBB upload failed.");
+    document.getElementById("manager-product-image-url").value = data.data.url;
+    status.textContent = "Image uploaded successfully.";
+  } catch (error) {
+    status.textContent = error.message || "Image upload failed.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Upload image to ImgBB";
+  }
+}
+
+async function saveManagedProduct() {
+  if (!isAdminUnlocked()) return;
+  const errorEl = document.getElementById("product-manager-error");
+  const id = document.getElementById("manager-product-id").value.trim();
+  const name = document.getElementById("manager-product-name").value.trim();
+  const price = Number(document.getElementById("manager-product-price").value);
+  const old = Number(document.getElementById("manager-product-cut-price").value || 0);
+  const quantity = Number(document.getElementById("manager-product-quantity").value || 0);
+  const category = document.getElementById("manager-product-category").value;
+  const offerTag = document.getElementById("manager-product-offer").value.trim();
+  const desc = document.getElementById("manager-product-description").value.trim();
+  const img = document.getElementById("manager-product-image-url").value.trim();
+  errorEl.classList.add("hidden");
+  if (!name || !Number.isFinite(price) || price < 0 || !Number.isFinite(old) || old < 0 || !Number.isFinite(quantity) || quantity < 0) {
+    errorEl.textContent = "Enter a product name and valid non-negative prices and quantity.";
+    errorEl.classList.remove("hidden");
+    return;
+  }
+  const payload = { name, price, old, cutPrice: old, quantity, category, subCat: category, offerTag, desc, img };
+  const button = document.getElementById("manager-save-product-btn");
+  button.disabled = true;
+  button.textContent = "Saving…";
+  try {
+    const endpoint = id ? `${WORKER_URL.replace(/\/$/, "")}/products/${encodeURIComponent(id)}` : `${WORKER_URL.replace(/\/$/, "")}/products`;
+    const response = await fetch(endpoint, {
+      method: id ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json", "Authorization": `Bearer ${getAdminToken()}` },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || `Save failed (${response.status}).`);
+    closeProductManager();
+    productsLoaded = false;
+    await loadProductsFromAPI(true);
+    triggerToast(id ? "Product updated" : "Product added");
+  } catch (error) {
+    errorEl.textContent = error.message || "Unable to save product.";
+    errorEl.classList.remove("hidden");
+  } finally {
+    button.disabled = false;
+    button.textContent = id ? "Update Product" : "Save Product";
+  }
+}
+
+function renderProductsSubCategories() {
+  const bar = document.getElementById("products-category-bar");
+  bar.innerHTML = PRODUCT_SUBCATEGORIES.map(cat => {
+    const active = cat === activeProductSubCat;
+    return `
+      <button
+        onclick="selectSubCategory('${cat}')"
+        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer ${
+          active ? "bg-gray-900 text-white shadow-2xs" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+        }"
+      >
+        ${cat}
+      </button>
+    `;
+  }).join("");
+}
+
+function selectSubCategory(cat) {
+  activeProductSubCat = cat;
+  productsShownLimit = 6;
+  renderProductsSubCategories();
+  renderProductsPageGrid();
+}
+
+function filterProductsSearch(text) {
+  activeSearchText = text.trim().toLowerCase();
+  productsShownLimit = 6;
+  renderProductsPageGrid();
+}
+
+function getFilteredSpareParts() {
+  return SPARE_PARTS_CATALOG.filter(item => {
+    const matchCat =
+      activeProductSubCat === "All Products" ||
+      item.category === activeProductSubCat ||
+      item.subCat === activeProductSubCat;
+    const matchQuery =
+      !activeSearchText ||
+      item.name.toLowerCase().includes(activeSearchText) ||
+      item.category.toLowerCase().includes(activeSearchText) ||
+      String(item.desc || item.description || "").toLowerCase().includes(activeSearchText);
+    return matchCat && matchQuery;
+  });
+}
+
+function renderProductsPageGrid() {
+  const grid = document.getElementById("products-page-grid");
+  const moreWrap = document.getElementById("products-more-container");
+  const filtered = getFilteredSpareParts();
+
+  if (filtered.length === 0) {
+    // Keep product containers empty until live products are loaded.
+    grid.innerHTML = "";
+    moreWrap.classList.add("hidden");
+    return;
+  }
+
+  const visibleSlice = filtered.slice(0, productsShownLimit);
+  grid.innerHTML = visibleSlice.map(buildProductGridCard).join("");
+
+  if (productsShownLimit < filtered.length) {
+    moreWrap.classList.remove("hidden");
+    document.getElementById("products-more-btn").textContent =
+      `Slide Up / Show More (${filtered.length - productsShownLimit} more)`;
+  } else {
+    moreWrap.classList.add("hidden");
+  }
+
+  observeSlideUpCards();
+}
+
+function loadMoreProducts() {
+  productsShownLimit += 6;
+  renderProductsPageGrid();
+}
+
+// ============================================================
+// 7. PACKAGES PAGE RENDERER (FIXED: ALL 13 PACKAGES DISPLAYED)
+// ============================================================
+function renderPackagesPageList() {
+  const container = document.getElementById("packages-page-list");
+  container.innerHTML = WHOLESALE_PACKAGES.map(buildPackageStackedCard).join("");
+}
+
+// ============================================================
+// 8. SOCIAL PAGE RENDERER & SLIDE-UP ANIMATIONS
+// ============================================================
+function renderSocialFeed() {
+  const grid = document.getElementById("social-feed-grid");
+  const renderCards = posts => posts.map(post => `
+    <article onclick="openSocialModal('${post.id}')"
+      class="slide-up-card bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+      <div class="relative w-full aspect-[4/5] bg-gradient-to-b ${post.gradient} text-white flex flex-col justify-between p-3 overflow-hidden">
+        <div class="flex items-center justify-between gap-1 z-10">
+          <span class="${post.badgeColor} text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow-xs truncate">${post.platform}</span>
+          <span class="text-[10px] font-bold bg-black/50 px-2 py-0.5 rounded shrink-0">${post.duration}</span>
+        </div>
+        <div class="my-auto flex flex-col items-center justify-center relative">
+          <div class="group-hover:scale-105 transition duration-300">${getPartSVG(post.icon, "#ef4444")}</div>
+          ${post.isVideo ? `<div class="absolute inset-0 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-white/95 text-gray-900 flex items-center justify-center shadow-xl"><svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>` : ""}
+        </div>
+        <div class="z-10 flex items-center justify-between text-[10px] sm:text-xs font-bold text-gray-200 bg-black/45 px-2.5 py-1.5 rounded-xl">
+          <span>${post.views}</span><span>${post.likes ? "&hearts; " + post.likes : ""}</span>
+        </div>
+      </div>
+      <div class="p-3 sm:p-4 flex-1">
+        <p class="text-[11px] font-extrabold text-[#c62828]">${post.handle}</p>
+        <h3 class="text-xs sm:text-sm font-black text-gray-900 mt-1 line-clamp-2">${post.title}</h3>
+        <p class="text-[11px] sm:text-xs text-gray-500 mt-1 line-clamp-2">${post.caption}</p>
+      </div>
+    </article>`).join("");
+
+  grid.innerHTML = `
+    <section class="col-span-2 space-y-3">
+      <div class="flex items-center gap-2"><span class="w-2 h-6 bg-pink-600 rounded-full"></span><h3 class="text-lg font-black text-gray-900">Popular Posts</h3></div>
+      <div class="grid grid-cols-2 gap-3 sm:gap-5">${renderCards(SOCIAL_POSTS)}</div>
+    </section>
+    <section class="col-span-2 space-y-3 pt-3">
+      <div class="flex items-center gap-2"><span class="w-2 h-6 bg-green-600 rounded-full"></span><h3 class="text-lg font-black text-gray-900">Latest Posts</h3></div>
+      <div class="grid grid-cols-2 gap-3 sm:gap-5">${renderCards(LATEST_SOCIAL_POSTS)}</div>
+    </section>`;
+  observeSlideUpCards();
+}
+
+// ============================================================
+// 9. INTERSECTION OBSERVER & SCROLL-UP AUTO REVEAL
+// ============================================================
+let cardObserver = null;
+
+function observeSlideUpCards() {
+  const cards = document.querySelectorAll(".slide-up-card:not(.visible)");
+  if ("IntersectionObserver" in window) {
+    if (!cardObserver) {
+      cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("visible"), (idx % 4) * 65);
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+    }
+    cards.forEach(c => cardObserver.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add("visible"));
+  }
+}
+
+window.addEventListener("scroll", () => {
+  const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 180;
+  if (!nearBottom) return;
+
+  if (activeView === "products") {
+    const total = getFilteredSpareParts().length;
+    if (productsShownLimit < total) {
+      productsShownLimit += 6;
+      renderProductsPageGrid();
+    }
+  }
+}, { passive: true });
+
+// ============================================================
+// 10. MODALS (PRODUCT/PACKAGE MODAL & SOCIAL POST MODAL)
+// ============================================================
+function openItemModal(itemId) {
+  const item = [...SPARE_PARTS_CATALOG, ...WHOLESALE_PACKAGES].find(x => x.id === itemId);
+  if (!item) return;
+
+  modalCurrentItem = item;
+  modalCurrentQty = 1;
+
+  document.getElementById("modal-tag").textContent = item.category || "Wholesale Package";
+  document.getElementById("modal-name").textContent = item.name;
+  document.getElementById("modal-description").textContent = item.desc;
+  document.getElementById("modal-sale-price").textContent = `Rs. ${formatPKR(item.price)}`;
+  document.getElementById("modal-old-price").textContent = `Rs. ${formatPKR(item.old)}`;
+  document.getElementById("modal-qty-val").textContent = "1";
+
+  const weightEl = document.getElementById("modal-weight-text");
+  if (item.weight) {
+    weightEl.textContent = `Package Weight: ${item.weight}`;
+    weightEl.classList.remove("hidden");
+  } else {
+    weightEl.classList.add("hidden");
+  }
+
+  const visualBox = document.getElementById("modal-visual-box");
+  visualBox.innerHTML = `
+    <img
+      src="${item.img}"
+      alt="${item.name}"
+      class="w-full h-full object-contain"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    >
+    <div class="hidden w-full h-full items-center justify-center">
+      ${getPartSVG(item.icon || "tank", item.accent || "#dc2626")}
+    </div>
+  `;
+
+  const modal = document.getElementById("item-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeItemModal() {
+  const modal = document.getElementById("item-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  modalCurrentItem = null;
+}
+
+function adjustModalQty(delta) {
+  modalCurrentQty = Math.max(1, modalCurrentQty + delta);
+  document.getElementById("modal-qty-val").textContent = modalCurrentQty;
+}
+
+function confirmAddToCart() {
+  if (!modalCurrentItem) return;
+
+  const existing = cartItems.find(c => c.id === modalCurrentItem.id);
+  if (existing) {
+    existing.qty += modalCurrentQty;
+  } else {
+    cartItems.push({
+      id: modalCurrentItem.id,
+      name: modalCurrentItem.name,
+      price: modalCurrentItem.price,
+      img: modalCurrentItem.img,
+      icon: modalCurrentItem.icon || "tank",
+      accent: modalCurrentItem.accent || "#dc2626",
+      qty: modalCurrentQty
+    });
+  }
+
+  persistAndRenderCart();
+  const label = `${modalCurrentQty}x ${modalCurrentItem.name} added to cart!`;
+  closeItemModal();
+  triggerToast(label);
+}
+
+function openSocialModal(postId) {
+  const post = [...SOCIAL_POSTS, ...LATEST_SOCIAL_POSTS].find(p => p.id === postId);
+  if (!post) return;
+
+  document.getElementById("social-modal-platform").textContent = post.platform;
+  document.getElementById("social-modal-handle").textContent = post.handle;
+  document.getElementById("social-modal-stats").textContent = `${post.views} • ${post.likes}`;
+  document.getElementById("social-modal-title").textContent = post.title;
+  document.getElementById("social-modal-caption").textContent = post.caption;
+  document.getElementById("social-modal-external-link").href = post.url;
+
+  document.getElementById("social-modal-preview").innerHTML = `
+    <div class="w-full h-full bg-gradient-to-br ${post.gradient} flex flex-col items-center justify-center text-white p-6 text-center">
+      ${getPartSVG(post.icon, "#ef4444")}
+      <span class="mt-3 inline-flex items-center gap-2 bg-white text-gray-900 font-extrabold text-xs px-4 py-2 rounded-full shadow">
+        ${post.isVideo ? "▶ Tap 'Watch on Platform' to Play Video" : "📷 Official Shop Post"}
+      </span>
+    </div>
+  `;
+
+  const modal = document.getElementById("social-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeSocialModal() {
+  const modal = document.getElementById("social-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+// ============================================================
+// 11. CART DRAWER & WHATSAPP ORDER GENERATOR
+// ============================================================
+function persistAndRenderCart() {
+  try {
+    localStorage.setItem("dap_cart_v2", JSON.stringify(cartItems));
+  } catch (e) {}
+
+  const totalUnits = cartItems.reduce((acc, item) => acc + item.qty, 0);
+  document.getElementById("cart-count-badge").textContent = totalUnits;
+
+  const listEl = document.getElementById("cart-items-list");
+  const subtotalEl = document.getElementById("cart-subtotal-text");
+
+  if (cartItems.length === 0) {
+    listEl.innerHTML = `
+      <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+        <div class="w-16 h-16 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <p class="font-extrabold text-gray-800">Your cart is empty</p>
+        <p class="text-xs text-gray-500 mt-1">Select any product or wholesale package to add items.</p>
+      </div>
+    `;
+    subtotalEl.textContent = "Rs. 0";
+    return;
+  }
+
+  let grandTotal = 0;
+  listEl.innerHTML = cartItems.map((item, idx) => {
+    const lineTotal = item.price * item.qty;
+    grandTotal += lineTotal;
+    return `
+      <div class="bg-white p-3 rounded-2xl border border-gray-200 flex items-center gap-3 shadow-2xs">
+        <div class="w-14 h-14 rounded-xl bg-gray-100 border border-gray-100 flex items-center justify-center overflow-hidden shrink-0 p-1">
+          <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="hidden w-full h-full items-center justify-center scale-50">${getPartSVG(item.icon, item.accent)}</div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h4 class="text-xs sm:text-sm font-extrabold text-gray-900 truncate">${item.name}</h4>
+          <p class="text-xs font-bold text-[#c62828] mt-0.5">Rs. ${formatPKR(item.price)} &times; ${item.qty} = Rs. ${formatPKR(lineTotal)}</p>
+          <div class="flex items-center gap-2 mt-2">
+            <button onclick="modifyCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 font-black text-sm cursor-pointer">&minus;</button>
+            <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+            <button onclick="modifyCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 font-black text-sm cursor-pointer">+</button>
+            <button onclick="deleteCartItem(${idx})" class="ml-auto text-[11px] font-bold text-red-600 hover:underline cursor-pointer">Remove</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  subtotalEl.textContent = `Rs. ${formatPKR(grandTotal)}`;
+}
+
+function modifyCartQty(idx, delta) {
+  if (!cartItems[idx]) return;
+  cartItems[idx].qty += delta;
+  if (cartItems[idx].qty <= 0) cartItems.splice(idx, 1);
+  persistAndRenderCart();
+}
+
+function deleteCartItem(idx) {
+  cartItems.splice(idx, 1);
+  persistAndRenderCart();
+}
+
+function openCartDrawer() {
+  document.getElementById("cart-drawer").classList.remove("hidden");
+  persistAndRenderCart();
+}
+
+function closeCartDrawer() {
+  document.getElementById("cart-drawer").classList.add("hidden");
+}
+
+function sendCartToWhatsApp() {
+  if (cartItems.length === 0) {
+    triggerToast("Please add at least one item to your cart first!");
+    return;
+  }
+
+  const name = document.getElementById("order-cust-name").value.trim();
+  const phone = document.getElementById("order-cust-phone").value.trim();
+  const city = document.getElementById("order-cust-city").value.trim();
+
+  let total = 0;
+  const itemLines = cartItems.map((item, idx) => {
+    const sub = item.price * item.qty;
+    total += sub;
+    return `${idx + 1}. ${item.name} (Qty: ${item.qty}) - Rs. ${formatPKR(sub)}`;
+  });
+
+  let msg = `Assalamualaikum Discount Auto Parts! I want to order:\n\n${itemLines.join("\n")}\n\n*Total Wholesale Bill: Rs. ${formatPKR(total)}*`;
+
+  if (name || phone || city) {
+    msg += `\n\n*Customer Details:*`;
+    if (name) msg += `\nName: ${name}`;
+    if (phone) msg += `\nPhone: ${phone}`;
+    if (city) msg += `\nAddress: ${city}`;
+  }
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+
+function triggerToast(message) {
+  const banner = document.getElementById("toast-banner");
+  document.getElementById("toast-banner-text").textContent = message;
+  banner.classList.remove("hidden");
+  banner.classList.add("flex");
+  clearTimeout(window._toastTimeout);
+  window._toastTimeout = setTimeout(() => {
+    banner.classList.add("hidden");
+    banner.classList.remove("flex");
+  }, 2600);
+}
+
+// ============================================================
+// 12. INITIALIZE ON PAGE LOAD
+// ============================================================
+window.addEventListener("DOMContentLoaded", () => {
+  renderHomeCarousels();
+  renderHomeBottomFeeds();
+  renderProductsSubCategories();
+  renderProductsPageGrid();
+  renderPackagesPageList();
+  renderSocialFeed();
+  persistAndRenderCart();
+  refreshAdminUI();
+});
+</script>
+
+</body>
+</html>
